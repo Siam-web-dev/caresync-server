@@ -23,8 +23,8 @@ export function createApp() {
   );
 
   const allowedOrigins = new Set([
-    env.clientUrl,
-    env.betterAuthUrl,
+    ...env.clientUrls,
+    ...env.betterAuthUrls,
     ...(env.isProduction ? [] : ["http://localhost:3000", "http://127.0.0.1:3000"]),
   ]);
 

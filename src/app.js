@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 
 import { env } from "./config/env.js";
+import { connectDb } from "./config/db.js";
 
 import { globalLimiter } from "./middlewares/rateLimiter.js";
 import { verifyAuth } from "./middlewares/verifyAuth.js";
@@ -74,6 +75,30 @@ export function createApp() {
     })
   );
 
+  // Ensure MongoDB is connected lazily for serverless runtimes (e.g. Vercel invoking src/app.js directly)
+  app.use(async (req, res, next) => {
+    const pathname = req.path || "/";
+    if (
+      req.method === "OPTIONS" ||
+      pathname === "/" ||
+      pathname === "/api/v1/health" ||
+      pathname === "/favicon.ico"
+    ) {
+      return next();
+    }
+    try {
+      await connectDb();
+      return next();
+    } catch (err) {
+      return res.status(503).json({
+        success: false,
+        message:
+          "Database connection failed. Verify MONGODB_URL and Atlas Network Access (allow 0.0.0.0/0).",
+        errors: [err?.message || "Database connection timeout"],
+      });
+    }
+  });
+
   // Stripe webhook must receive raw body
   // before express.json()
   app.post(
@@ -121,3 +146,7 @@ export function createApp() {
 
   return app;
 }
+
+const app = createApp();
+
+export default app;

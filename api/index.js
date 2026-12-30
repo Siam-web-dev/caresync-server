@@ -1,11 +1,5 @@
-import {
-  connectDb,
-  ensureIndexes,
-} from "../src/config/db.js";
-
-import { createApp } from "../src/app.js";
-
-const app = createApp();
+import { connectDb } from "../src/config/db.js";
+import app from "../src/app.js";
 
 const HEALTH_PATHS = new Set([
   "/",
@@ -13,42 +7,26 @@ const HEALTH_PATHS = new Set([
   "/favicon.ico",
 ]);
 
-let dbPromise = null;
-
-async function initializeDatabase() {
-  if (!dbPromise) {
-    dbPromise = (async () => {
-      await connectDb();
-      await ensureIndexes();
-    })().catch((error) => {
-      dbPromise = null;
-      throw error;
-    });
-  }
-
-  return dbPromise;
-}
-
 export default async function handler(req, res) {
   const pathname = (req.url || "/").split("?")[0];
 
-
   if (!HEALTH_PATHS.has(pathname)) {
     try {
-      await initializeDatabase();
+      await connectDb();
     } catch (error) {
-      console.error(
-        "Database initialization failed:",
-        error
-      );
+      console.error("Database connection failed:", error?.message || error);
 
-      return res.status(503).json({
-        success: false,
-        message: "Database connection failed",
-        errors: [
-          error?.message || "Database connection timeout",
-        ],
-      });
+      res.statusCode = 503;
+      res.setHeader("Content-Type", "application/json");
+      res.end(
+        JSON.stringify({
+          success: false,
+          message:
+            "Database connection failed. Verify MONGODB_URL and Atlas Network Access (allow 0.0.0.0/0).",
+          errors: [error?.message || "Database connection timeout"],
+        })
+      );
+      return;
     }
   }
 

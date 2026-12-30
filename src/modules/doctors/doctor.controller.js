@@ -1,5 +1,5 @@
 import { asyncHandler } from "../../utils/asyncHandler.js";
-import { sendSuccess } from "../../utils/ApiResponse.js";
+import { sendSuccess } from "../../utils/apiResponse.js";
 import * as doctorService from "./doctor.service.js";
 
 export const listDoctors = asyncHandler(async (req, res) => {

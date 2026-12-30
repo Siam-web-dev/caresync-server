@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { getServiceReadiness } from "../config/env.js";
-import { sendSuccess } from "../utils/ApiResponse.js";
+import { sendSuccess } from "../utils/apiResponse.js";
 import { profileRouter, adminUsersRouter } from "../modules/users/user.routes.js";
 import { doctorRouter, adminDoctorsRouter } from "../modules/doctors/doctor.routes.js";
 import { getPublicStats } from "../modules/doctors/doctor.controller.js";

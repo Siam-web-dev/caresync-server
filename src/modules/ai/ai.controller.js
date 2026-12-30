@@ -1,5 +1,5 @@
 import { asyncHandler } from "../../utils/asyncHandler.js";
-import { sendSuccess } from "../../utils/ApiResponse.js";
+import { sendSuccess } from "../../utils/apiResponse.js";
 import { generateHealthAssistantReply } from "./ai.service.js";
 
 export const chat = asyncHandler(async (req, res) => {

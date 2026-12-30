@@ -1,5 +1,5 @@
 import { asyncHandler } from "../../utils/asyncHandler.js";
-import { sendSuccess } from "../../utils/ApiResponse.js";
+import { sendSuccess } from "../../utils/apiResponse.js";
 import * as rxService from "./prescription.service.js";
 
 export const create = asyncHandler(async (req, res) => {

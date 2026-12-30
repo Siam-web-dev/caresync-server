@@ -1,5 +1,5 @@
 import { asyncHandler } from "../../utils/asyncHandler.js";
-import { sendSuccess } from "../../utils/ApiResponse.js";
+import { sendSuccess } from "../../utils/apiResponse.js";
 import * as service from "./support.service.js";
 
 export const submit = asyncHandler(async (req, res) => {

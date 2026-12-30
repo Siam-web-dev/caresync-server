@@ -1,5 +1,5 @@
 import { asyncHandler } from "../../utils/asyncHandler.js";
-import { sendSuccess } from "../../utils/ApiResponse.js";
+import { sendSuccess } from "../../utils/apiResponse.js";
 import * as paymentService from "./payment.service.js";
 
 export const createCheckoutSession = asyncHandler(async (req, res) => {

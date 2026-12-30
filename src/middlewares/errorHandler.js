@@ -1,6 +1,6 @@
 import { ZodError } from "zod";
 import { env } from "../config/env.js";
-import { sendError } from "../utils/ApiResponse.js";
+import { sendError } from "../utils/apiResponse.js";
 
 export function errorHandler(err, req, res, _next) {
   if (err instanceof ZodError) {

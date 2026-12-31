@@ -9,19 +9,6 @@ Production-style REST API for **CareSync**, built with **Node.js (ES Modules)**,
 4. **Compound Filtering & Pagination (`GET /api/v1/doctors`)**: server-side search, department, location, fee range, rating, experience, sort, `skip()`, `limit()`.
 5. **Ready-to-Activate SSLCommerz**: Add `SSLCOMMERZ_STORE_ID` and `SSLCOMMERZ_STORE_PASSWORD` in your environment and redeploy — checkout activates automatically without code changes.
 
-## Environment Variables (`.env` — names only)
-```
-PORT=
-NODE_ENV=
-CLIENT_URL=
-MONGODB_URI=
-BETTER_AUTH_SECRET=
-BETTER_AUTH_URL=
-GEMINI_API_KEY=
-SSLCOMMERZ_STORE_ID=
-SSLCOMMERZ_STORE_PASSWORD=
-SSLCOMMERZ_IS_LIVE=
-```
 
 ## Scripts
 ```bash
